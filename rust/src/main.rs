@@ -1,51 +1,45 @@
-use crate::aoc::{InputType, Problem};
+use crate::aoc::{InvalidArgSnafu, Result, SolutionTest};
 use crate::years::get_solver;
-use std::env;
+use snafu::prelude::*;
+use std::env::args;
 use std::time::Instant;
 
 mod aoc;
 mod years;
 
-fn main() {
-    let year = env::args()
+fn main() -> Result<()> {
+    let year = args()
         .nth(1)
         .and_then(|y| y.parse::<u16>().ok())
-        .expect("invalid argument: year");
-
-    let day = env::args()
+        .context(InvalidArgSnafu { name: "year" })?;
+    let day = args()
         .nth(2)
         .and_then(|d| d.parse::<u8>().ok())
-        .expect("invalid argument: day");
-
-    let part = env::args()
+        .context(InvalidArgSnafu { name: "day" })?;
+    let part = args()
         .nth(3)
         .and_then(|p| p.parse::<u8>().ok())
-        .expect("invalid argument: part");
+        .context(InvalidArgSnafu { name: "part" })?;
+    let test = args()
+        .nth(4)
+        .unwrap_or_else(|| "full".to_string());
 
-    let input_type = if env::args().nth(4) == Some("--sample".to_string()) {
-        InputType::Sample
-    } else {
-        InputType::Full
+    let solver = get_solver(year, day, part)?;
+
+    let solution_test = SolutionTest::load(year, day, &test)?;
+
+    let input = solution_test.input;
+    let output = match part {
+        1 => solution_test.part_1,
+        2 => solution_test.part_2,
+        _ => panic!("invalid part: {part}"),
     };
-
-    let Some(solver) = get_solver(year, day, part) else {
-        panic!("missing solution: Y{year}D{day:0>2}P{part}");
-    };
-
-    let problem = Problem::load(year, day).expect("failed to load problem data");
-
-    let input = problem
-        .get_input(part, &input_type)
-        .expect("failed to load sample input");
-    let answer = problem
-        .get_answer(part, &input_type)
-        .ok();
 
     let start = Instant::now();
-    let solution = solver(&input);
+    let solution = solver(&input)?;
     let delta = start.elapsed();
 
-    let check = match answer {
+    let check = match output {
         Some(a) if a == solution => "🟢",
         Some(_) => "🔴",
         None => "🟡",
@@ -54,4 +48,6 @@ fn main() {
     println!("Problem : Y{year}D{day:0>2}P{part} ");
     println!("Solution: {solution} {check}");
     println!("Time    : {delta:?}");
+
+    Ok(())
 }

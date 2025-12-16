@@ -1,7 +1,10 @@
-mod problem;
-mod solution;
-mod test_aoc;
+mod asserts;
+mod errors;
+mod solution_test;
+mod traits;
 
-pub use problem::{InputType, Problem};
-pub use solution::SolutionTest;
-pub(crate) use test_aoc::test_aoc;
+#[cfg(test)]
+pub(crate) use asserts::*;
+pub use errors::*;
+pub use solution_test::SolutionTest;
+pub use traits::*;

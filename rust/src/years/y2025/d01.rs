@@ -28,7 +28,7 @@ pub fn part_2(input: &str) -> Result<i32> {
                 Direction::Right => (current + steps, count),
                 Direction::Left => (current - steps, count),
             };
-            
+
             while current >= 100 {
                 current -= 100;
                 count += 1;
@@ -54,7 +54,7 @@ fn parse(input: &str) -> Result<Vec<(Direction, i16)>> {
                 Some('L') => Direction::Left,
                 _ => {
                     return Err(UnexpectedInput {
-                        expected: "red, green, or blue",
+                        expected: "R or L",
                         got: line
                             .chars()
                             .next()

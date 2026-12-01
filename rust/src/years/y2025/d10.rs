@@ -122,7 +122,7 @@ impl Machine {
                 '}' => break,
                 '.' => lights.push(false),
                 '#' => lights.push(true),
-                '(' | '{' => collection = Vec::new(),
+                '(' | '{' => collection.clear(),
                 ',' => {
                     let parsed = number
                         .iter()
@@ -130,7 +130,7 @@ impl Machine {
                         .parse::<u64>()
                         .expect("invalid number");
                     collection.push(parsed);
-                    number = Vec::new();
+                    number.clear();
                 }
                 ')' => {
                     let parsed = number
@@ -139,7 +139,7 @@ impl Machine {
                         .parse::<u64>()
                         .expect("invalid number");
                     collection.push(parsed);
-                    number = Vec::new();
+                    number.clear();
                     buttons.push(collection.clone());
                 }
                 c => number.push(c),

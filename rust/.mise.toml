@@ -1,5 +1,5 @@
 [tools]
-rust = "nightly-2025-12-16"
+rust = { version = "nightly-2026-12-01", components = "rust-analyzer" }
 
 [tasks.lint]
 run = "cargo clippy"

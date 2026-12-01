@@ -1,3 +1,5 @@
+#![feature(macro_metavar_expr_concat)]
+
 use crate::aoc::{InvalidArgSnafu, Result, SolutionTest};
 use crate::years::get_solver;
 use snafu::prelude::*;

@@ -11,7 +11,9 @@ run = "cargo clippy --fix"
 run = "cargo fmt"
 
 [tasks.run]
+depends = ["//data:run"]
 run = "cargo run"
 
 [tasks.test]
+depends = ["//data:run"]
 run = "cargo test"

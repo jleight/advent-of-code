@@ -11,4 +11,6 @@ run = "cargo clippy --fix"
 run = "cargo fmt"
 
 [tasks.run]
+sources = ["{{ vars.repo_root }}/.data/**/*.toml"]
+outputs = ["{{ vars.repo_root }}/.data/**/*.json"]
 run = "cargo run"

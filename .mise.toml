@@ -2,3 +2,6 @@ monorepo_root = true
 
 [monorepo]
 config_roots = ["*"]
+
+[vars]
+repo_root = "{{ config_root }}"

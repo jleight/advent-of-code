@@ -88,7 +88,7 @@ mod tests {
 
     #[test]
     fn part_1_sample_i() -> Result<()> {
-        assert_solution!(part_1, "h");
+        assert_solution!(part_1, "i");
         Ok(())
     }
 
